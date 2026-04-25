@@ -159,8 +159,12 @@ const DESKTOP_LOOPBACK_HOST = "127.0.0.1";
 const DESKTOP_REQUIRED_PORT_PROBE_HOSTS = ["0.0.0.0", "::"] as const;
 const TITLEBAR_HEIGHT = 40;
 const TITLEBAR_COLOR = "#01000000"; // #00000000 does not work correctly on Linux
-const TITLEBAR_LIGHT_SYMBOL_COLOR = "#1f2937";
-const TITLEBAR_DARK_SYMBOL_COLOR = "#f8fafc";
+/** Title bar control glyphs — aligned with apps/web `--foreground` (neo-brutalist ink / paper). */
+const TITLEBAR_LIGHT_SYMBOL_COLOR = "#0a0a0a";
+const TITLEBAR_DARK_SYMBOL_COLOR = "#f4f1ea";
+/** Window background before first paint — matches apps/web `--background`. */
+const CHROME_BACKGROUND_LIGHT = "#fff8e7";
+const CHROME_BACKGROUND_DARK = "#141414";
 
 function normalizeContextMenuItems(source: readonly ContextMenuItem[]): ContextMenuItem[] {
   const normalizedItems: ContextMenuItem[] = [];
@@ -1875,7 +1879,7 @@ function getIconOption(): { icon: string } | Record<string, never> {
 }
 
 function getInitialWindowBackgroundColor(): string {
-  return nativeTheme.shouldUseDarkColors ? "#0a0a0a" : "#ffffff";
+  return nativeTheme.shouldUseDarkColors ? CHROME_BACKGROUND_DARK : CHROME_BACKGROUND_LIGHT;
 }
 
 function getWindowTitleBarOptions(): WindowTitleBarOptions {
